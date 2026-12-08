@@ -1,0 +1,82 @@
+/* Shared banner media; title and page layout retain their original rules. */
+.portal-animated-banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate
+}
+
+.portal-animated-banner :is(.site-banner-bg, .central-hero-bg) {
+    background-image: url('../img/banner-portal-digital-20261023.png') !important;
+    background-position: center !important;
+    background-size: cover !important
+}
+
+.portal-banner-avatar {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 260px;
+    pointer-events: none;
+    z-index: 1;
+    background: #000;
+    mask-image: linear-gradient(to right, transparent, #000 25%);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 25%)
+}
+
+.portal-banner-avatar video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%
+}
+
+.portal-animated-banner :is(.site-title, .central-hero-content) {
+    z-index: 2;
+    position: relative
+}
+
+@media(max-width:900px) {
+    .portal-banner-avatar {
+        width: 190px
+    }
+}
+
+@media(max-width:650px) {
+    .portal-banner-avatar {
+        width: 125px;
+        opacity: .65
+    }
+
+    .portal-banner-avatar video {
+        object-fit: cover
+    }
+
+    .portal-animated-banner .site-title {
+        z-index: 2
+    }
+}
+
+@media print {
+    .portal-banner-avatar {
+        display: none
+    }
+}
+
+/* The login banner contains the title in a span, not a subtitle. */
+body .portal-page-login .site-banner .site-title>.portal-login-title {
+    font-family: inherit !important;
+    font-size: 19px !important;
+    font-weight: 750 !important;
+    line-height: 1.35 !important;
+    letter-spacing: .025em !important;
+    margin: 0 !important;
+    color: inherit !important
+}
+
+@media(max-width:650px) {
+    body .portal-page-login .site-banner .site-title>.portal-login-title {
+        font-size: 16px !important
+    }
+}

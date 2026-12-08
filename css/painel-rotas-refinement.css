@@ -934,3 +934,44 @@ html body.page-route-dashboard .route-multi-options {
     padding: 6px;
     scrollbar-width: thin
 }
+
+/* External public dashboard parity: match internal topbar, banner, and full-width footer without sidebar offset. */
+body.page-route-dashboard.portal-sidebar-disabled {
+    padding-left: 0 !important
+}
+
+body.page-route-dashboard.portal-sidebar-disabled .topbar {
+    margin-left: 0 !important;
+    padding-left: 0 !important
+}
+
+body.page-route-dashboard.portal-sidebar-disabled .topbar-inner {
+    min-height: 48px !important;
+    padding-top: 7px;
+    padding-bottom: 7px
+}
+
+body.page-route-dashboard.portal-sidebar-disabled .brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px
+}
+
+body.page-route-dashboard.portal-sidebar-disabled .brand-title strong {
+    font-size: 13px
+}
+
+body.page-route-dashboard.portal-sidebar-disabled .brand-title span {
+    font-size: 11px
+}
+
+body.page-route-dashboard.portal-sidebar-disabled .site-header,
+body.page-route-dashboard.portal-sidebar-disabled .site-banner {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important
+}
+
+body.page-route-dashboard.portal-sidebar-disabled .route-footer {
+    margin-left: 0 !important
+}

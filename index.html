@@ -4,19 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Painel das Rotas Assistenciais - AME Itapevi</title>
-  <link rel="icon" href="./img/favicon.ico">
-  <link rel="stylesheet" href="./css/base.css?v=20260915-layout1">
-  <link rel="stylesheet" href="./css/painel-rotas.css?v=20260804-dark-components1">
-  <link rel="stylesheet" href="./css/portal-layout.css?v=20260915-margins1">
-  <link rel="stylesheet" href="./css/painel-rotas-refinement.css?v=20261016-checkbox4">
-<link rel="stylesheet" href="./css/portal-footer.css?v=20261016-1">
+  <link rel="icon" href="./img/favicon.ico?v=07e0aedeff">
+  <link rel="stylesheet" href="./css/base.css?v=ebaa97b9dd">
+  <link rel="stylesheet" href="./css/painel-rotas.css?v=5593e99190">
+  <link rel="stylesheet" href="./css/portal-layout.css?v=3208d50f91">
+  <link rel="stylesheet" href="./css/painel-rotas-refinement.css?v=de72144feb">
+<link rel="stylesheet" href="./css/portal-footer.css?v=94d4aa4711">
+  <link rel="stylesheet" href="./css/portal-header-standard.css?v=28ababa24e">
+  <link rel="stylesheet" href="./css/banner-avatar.css?v=4635c5658d">
 </head>
 
-<body class="page-route-dashboard page-loaded portal-sidebar-disabled">
+<body class="page-route-dashboard page-loaded portal-sidebar-disabled portal-standard-header">
   <div class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <img src="./img/logo-ame.png" alt="Logo AME">
+        <img src="./img/logo-ame.png?v=07e0aedeff" alt="Logo AME">
         <div class="brand-title">
           <strong>AME - Itapevi</strong>
           <span>Rotas Assistenciais</span>
@@ -28,12 +30,13 @@
 
   <main class="main">
     <header class="site-header" id="inicio">
-      <div class="site-banner">
+      <div class="site-banner portal-animated-banner">
         <div class="site-banner-bg"></div>
         <div class="site-title route-banner-title">
           Painel das Rotas Assistenciais
           <span>Oferta, produção e absenteísmo por município nas Rotas dos Bandeirantes e dos Mananciais.</span>
         </div>
+              <div class="portal-banner-avatar" aria-hidden="true"><video muted loop playsinline preload="metadata" src="./media/wally-avatar-sem-nome-20261023.mp4?v=ca028b4788"></video></div>
       </div>
     </header>
 
@@ -142,11 +145,11 @@
             class="route-map-stage"
             id="routeMapStage"
             data-route="all"
-            data-map-all="./img/mapa-rotas-completo-2026.png?v=20260619-3"
-            data-map-bandeirantes="./img/mapa-rota-ame-2026.png?v=20260619-3"
-            data-map-mananciais="./img/mapa-rota-mananciais-2026.png?v=20260619-3"
+            data-map-all="./img/mapa-rotas-completo-2026.png?v=0fadc811ac"
+            data-map-bandeirantes="./img/mapa-rota-ame-2026.png?v=208b289b4a"
+            data-map-mananciais="./img/mapa-rota-mananciais-2026.png?v=38bf930a25"
           >
-            <img id="routeMapImage" src="./img/mapa-rotas-completo-2026.png?v=20260619-3" alt="Mapa completo das rotas assistenciais do AME Itapevi">
+            <img id="routeMapImage" src="./img/mapa-rotas-completo-2026.png?v=0fadc811ac" alt="Mapa completo das rotas assistenciais do AME Itapevi">
             <div id="routeMapHotspots"></div>
           </div>
 
@@ -258,8 +261,34 @@
   </main>
   <footer class="route-footer portal-standard-footer">© AME Itapevi <span>Dados informativos • Desenvolvido por Wally Silva de Jesus</span></footer>
 
-  <script src="./js/painel-rotas-page.js"></script>
-  <script src="./js/theme-toggle.js"></script>
+  <script src="./js/painel-rotas-page.js?v=b745a722a0"></script>
+  <script src="./js/theme-toggle.js?v=bbf7e7f113"></script>
+  <script>
+    (function () {
+      var banner = document.querySelector(".site-banner.portal-animated-banner");
+      var video = banner && banner.querySelector(".portal-banner-avatar video");
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.playsInline = true;
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var visible = true;
+      function sync() {
+        if (visible && !document.hidden && !reduced.matches) video.play().catch(function () {});
+        else video.pause();
+      }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          visible = Boolean(entries[0] && entries[0].isIntersecting);
+          sync();
+        }).observe(banner);
+      }
+      if (reduced.addEventListener) reduced.addEventListener("change", sync);
+      document.addEventListener("visibilitychange", sync);
+      sync();
+    })();
+  </script>
 </body>
 </html>
 
