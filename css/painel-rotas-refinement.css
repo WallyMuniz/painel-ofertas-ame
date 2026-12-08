@@ -873,7 +873,24 @@ html body.page-route-dashboard.has-sidebar .topbar-inner {
 .page-route-dashboard .route-map-stage {
     width: 100%;
     max-width: none;
-    justify-self: stretch
+    justify-self: stretch;
+    aspect-ratio: 3 / 2 !important;
+    background: #fff
+}
+
+.page-route-dashboard .route-map-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill
+}
+
+.page-route-dashboard .route-map-hotspot {
+    width: clamp(20px, 2.2vw, 26px);
+    height: clamp(20px, 2.2vw, 26px)
+}
+
+.page-route-dashboard .route-map-hotspot span {
+    inset: 28%
 }
 
 .page-route-dashboard .route-map-picker .route-multi {

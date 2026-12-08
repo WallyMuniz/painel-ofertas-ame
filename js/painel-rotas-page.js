@@ -22,11 +22,11 @@
       cityCount: 15,
       mapKey: "mapAll",
       hotspots: {
-        "Pirapora do Bom Jesus": [35, 13], "Santana de Parnaíba": [49, 13], Barueri: [62, 13],
-        Carapicuíba: [70, 19], Osasco: [80, 27], Itapevi: [52, 28], Jandira: [64, 25],
-        Cotia: [45, 42], "Embu das Artes": [57, 42], "Taboão da Serra": [68, 40],
-        "Vargem Grande Paulista": [36, 51], "Itapecerica da Serra": [58, 50], "Embu-Guaçu": [58, 67],
-        "São Lourenço da Serra": [56, 77], Juquitiba: [51, 90],
+        "Pirapora do Bom Jesus": [37.2, 10.5], "Santana de Parnaíba": [49.0, 9.5], Barueri: [59.8, 12.0],
+        Carapicuíba: [66.2, 18.8], Osasco: [73.5, 27.5], Itapevi: [51.5, 27.8], Jandira: [60.8, 28.0],
+        Cotia: [45.0, 40.0], "Embu das Artes": [55.6, 40.2], "Taboão da Serra": [64.5, 41.2],
+        "Vargem Grande Paulista": [35.8, 50.0], "Itapecerica da Serra": [55.5, 53.6], "Embu-Guaçu": [55.5, 67.5],
+        "São Lourenço da Serra": [52.5, 77.2], Juquitiba: [50.2, 89.2],
       },
     },
     bandeirantes: {
@@ -35,8 +35,8 @@
       cityCount: 7,
       mapKey: "mapBandeirantes",
       hotspots: {
-        "Pirapora do Bom Jesus": [14, 45], "Santana de Parnaíba": [36, 43], Barueri: [55, 45],
-        Carapicuíba: [69, 51], Osasco: [85, 63], Itapevi: [45, 67], Jandira: [61, 62],
+        "Pirapora do Bom Jesus": [17.5, 25.0], "Santana de Parnaíba": [36.5, 22.5], Barueri: [55.0, 23.0],
+        Carapicuíba: [68.5, 36.2], Osasco: [80.0, 44.5], Itapevi: [46.5, 53.5], Jandira: [60.2, 53.5],
       },
     },
     mananciais: {
@@ -45,9 +45,9 @@
       cityCount: 8,
       mapKey: "mapMananciais",
       hotspots: {
-        Juquitiba: [53.4, 10.8], "São Lourenço da Serra": [53, 29.4], "Embu-Guaçu": [54.2, 45.1],
-        "Embu das Artes": [35.8, 58.6], "Itapecerica da Serra": [52.8, 59.3], "Taboão da Serra": [69.6, 58.9],
-        Cotia: [40.5, 80.6], "Vargem Grande Paulista": [58.6, 79.8],
+        Juquitiba: [53.8, 9.6], "São Lourenço da Serra": [53.8, 27.3], "Embu-Guaçu": [54.6, 43.0],
+        "Embu das Artes": [38.0, 56.2], "Itapecerica da Serra": [52.5, 56.8], "Taboão da Serra": [67.1, 56.0],
+        Cotia: [41.9, 76.7], "Vargem Grande Paulista": [58.1, 76.3],
       },
     },
   };
@@ -279,6 +279,7 @@
           type="button"
           style="left:${position[0]}%;top:${position[1]}%"
           data-municipality="${municipality}"
+          title="${municipality}"
           aria-label="Selecionar ${municipality}"
         ><span></span></button>
       `).join("");
