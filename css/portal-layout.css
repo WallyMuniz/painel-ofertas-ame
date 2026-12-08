@@ -9,7 +9,7 @@
   }
 
   html body.has-sidebar :is(.schedule-page, .cc-page, .satisfaction-page, .nsp-shell, .central-shell),
-  html body.has-sidebar .main > .container {
+  html body.has-sidebar .main>.container {
     box-sizing: border-box;
     width: min(var(--portal-page-max), 100%) !important;
     max-width: var(--portal-page-max) !important;
